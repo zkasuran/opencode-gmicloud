@@ -7,26 +7,20 @@ GMI Cloud for OpenCode, as one plugin.
 
 This is an unofficial plugin. It is written and maintained by a GMI Cloud Clouder (ambassador), not by GMI Cloud or the OpenCode team. Licensed Apache-2.0.
 
-Tested with OpenCode 2.4.2 on 1 December 2026. It targets the OpenCode 2 plugin API.
+Tested with OpenCode 2.4.2 on 1 December 2026, including an install from npm. It targets the OpenCode 2 plugin API.
 
 ## Install
 
 ```bash
 export GMICLOUD_API_KEY=...   # your GMI Cloud key
+opencode plugin add opencode-gmicloud
 ```
 
-```jsonc
-// opencode.jsonc
-{
-  "plugins": ["opencode-gmicloud"]
-}
-```
-
-There are no runtime dependencies. Node 20.3 or later is needed when the plugin runs under Node.
+`opencode plugin add` installs the package and writes it to your global config. Writing the name into `opencode.jsonc` by hand does not install it, so use the command first. There are no runtime dependencies. Node 20.3 or later is needed when the plugin runs under Node.
 
 The key comes from the stored `gmicloud` connection if you signed in. Otherwise it comes from `GMICLOUD_API_KEY`.
 
-To run from a clone instead, use the folder path: `"plugins": ["/home/you/opencode-gmicloud"]`.
+To run from a clone instead, use the folder path in the config: `"plugins": ["/home/you/opencode-gmicloud"]`.
 
 ## The model list
 
@@ -42,7 +36,7 @@ With the plugin, `opencode models` shows the 70 models from `GET https://api.gmi
 
 ## Media tools
 
-Media tools spend GMI credits, so they are off unless you turn them on:
+Media tools spend GMI credits, so they are off unless you turn them on. After `opencode plugin add`, change the entry in your config to the object form:
 
 ```jsonc
 {
