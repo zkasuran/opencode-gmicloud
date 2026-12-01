@@ -1,6 +1,6 @@
 {
   "name": "opencode-gmicloud",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "GMI Cloud for OpenCode: the live model list for the gmicloud provider, and opt-in image, video, music and speech tools.",
   "type": "module",
   "main": "./src/index.js",

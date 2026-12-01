@@ -11,23 +11,22 @@ Tested with OpenCode 2.4.2 on 1 December 2026. It targets the OpenCode 2 plugin 
 
 ## Install
 
-The package is not on npm yet. Clone it and point your config at the folder:
-
 ```bash
-git clone https://github.com/zkasuran/opencode-gmicloud ~/opencode-gmicloud
 export GMICLOUD_API_KEY=...   # your GMI Cloud key
 ```
 
 ```jsonc
 // opencode.jsonc
 {
-  "plugins": ["/home/you/opencode-gmicloud"]
+  "plugins": ["opencode-gmicloud"]
 }
 ```
 
-Once it is published, `"plugins": ["opencode-gmicloud"]` is enough. There are no runtime dependencies. Node 20.3 or later is needed when the plugin runs under Node.
+There are no runtime dependencies. Node 20.3 or later is needed when the plugin runs under Node.
 
 The key comes from the stored `gmicloud` connection if you signed in. Otherwise it comes from `GMICLOUD_API_KEY`.
+
+To run from a clone instead, use the folder path: `"plugins": ["/home/you/opencode-gmicloud"]`.
 
 ## The model list
 
@@ -48,7 +47,7 @@ Media tools spend GMI credits, so they are off unless you turn them on:
 ```jsonc
 {
   "plugins": [
-    { "package": "/home/you/opencode-gmicloud", "options": { "media": true } }
+    { "package": "opencode-gmicloud", "options": { "media": true } }
   ]
 }
 ```
@@ -72,7 +71,7 @@ How a generation goes:
 Every `gmicloud_media_generate` call asks first, even when your permission rules would allow it. The plugin turns an `allow` for the `gmicloud_media` action into an `ask`. A saved "always allow" does not skip the question either. To make the tools run without asking:
 
 ```jsonc
-{ "package": "/home/you/opencode-gmicloud", "options": { "media": true, "confirm": "never" } }
+{ "package": "opencode-gmicloud", "options": { "media": true, "confirm": "never" } }
 ```
 
 A `deny` rule always wins. It also hides the four tools: `"permission": { "gmicloud_media": "deny" }`.
