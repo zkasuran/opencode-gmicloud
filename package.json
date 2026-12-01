@@ -1,0 +1,15 @@
+{
+  "name": "opencode-gmicloud",
+  "version": "0.1.0",
+  "description": "GMI Cloud for OpenCode: the live model list for the gmicloud provider, and opt-in image, video, music and speech tools.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": { ".": "./src/index.js" },
+  "files": ["src", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test test/*.test.js" },
+  "keywords": ["opencode", "opencode-plugin", "gmi-cloud", "models"],
+  "author": "zkasuran",
+  "license": "Apache-2.0",
+  "repository": { "type": "git", "url": "git+https://github.com/zkasuran/opencode-gmicloud.git" },
+  "engines": { "node": ">=20.3" }
+}

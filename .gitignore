@@ -1,0 +1,4 @@
+node_modules/
+*.log
+gmicloud-media/
+.DS_Store
